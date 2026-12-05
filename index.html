@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=5" />
+  <link rel="stylesheet" href="/assets/css/styles.css?v=12" />
   <style>
     /* Layout safety rules so grids always align cleanly */
     .vault-grid {
@@ -61,6 +61,44 @@
       gap: 1rem;
       margin-bottom: 1.75rem;
     }
+
+    /* Integrated dark-glass GTranslate pill inside the top navbar */
+    .gtranslate_wrapper {
+      display: inline-flex;
+      align-items: center;
+    }
+    .gtranslate_wrapper select.gt_selector {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-color: rgba(20, 20, 25, 0.9);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232DD4BF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.72rem center;
+      background-size: 12px;
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 0.44rem 2.05rem 0.44rem 0.88rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      max-width: 148px;
+    }
+    .gtranslate_wrapper select.gt_selector:hover,
+    .gtranslate_wrapper select.gt_selector:focus {
+      outline: none;
+      border-color: rgba(45, 212, 191, 0.65);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14);
+      background-color: rgba(28, 28, 36, 0.98);
+    }
+    .gtranslate_wrapper select.gt_selector option {
+      background-color: #141419;
+      color: #F8FAFC;
+    }
   </style>
 </head>
 <body>
@@ -68,27 +106,20 @@
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="VibeVault Home">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">VibeVault</span>
+        <span class="brand-name notranslate">VibeVault</span>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#cadence" data-i18n="nav.cadence">Cadence</a>
-        <a href="#vault" data-i18n="nav.vault">The Vault</a>
-        <a href="#books" data-i18n="nav.books">Digital Books</a>
-        <a href="/deals/" data-i18n="nav.resources">Best Digital Deals</a>
-        <a href="#about" data-i18n="nav.about">About</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#cadence" class="notranslate">Cadence</a>
+        <a href="#vault">The Vault</a>
+        <a href="#books">Digital Books</a>
+        <a href="/deals/">Best Digital Deals</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <div class="lang-switcher" id="lang-switcher">
-          <button type="button" class="lang-btn" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose language">
-            <span class="lang-globe" aria-hidden="true">🌐</span>
-            <span id="current-lang-code">EN</span>
-            <span class="lang-caret" aria-hidden="true">▾</span>
-          </button>
-          <ul class="lang-menu" id="lang-menu" role="listbox" hidden></ul>
-        </div>
+        <div class="gtranslate_wrapper" aria-label="Language switcher"></div>
 
         <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-nav">
           <span aria-hidden="true">☰</span>
@@ -97,12 +128,12 @@
     </div>
 
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation" hidden>
-      <a href="#cadence" data-i18n="nav.cadence">Cadence</a>
-      <a href="#vault" data-i18n="nav.vault">The Vault</a>
-      <a href="#books" data-i18n="nav.books">Digital Books</a>
-      <a href="/deals/" data-i18n="nav.resources">Best Digital Deals</a>
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="#cadence" class="notranslate">Cadence</a>
+      <a href="#vault">The Vault</a>
+      <a href="#books">Digital Books</a>
+      <a href="/deals/">Best Digital Deals</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -111,20 +142,20 @@
     <section id="top" class="hero">
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="container hero-content">
-        <span class="eyebrow" data-i18n="hero.eyebrow">Tools, Automations &amp; Guides</span>
-        <h1 class="hero-title" data-i18n="hero.title">
+        <span class="eyebrow">Tools, Automations &amp; Guides</span>
+        <h1 class="hero-title">
           Practical AI tools and automations built to save you hours, not add another dashboard.
         </h1>
-        <p class="hero-subtitle" data-i18n="hero.subtitle">
-          Welcome to VibeVault. Everything here started as a workflow I needed myself—from quick SEO checkers and Make.com scenarios to straightforward digital guides. Browse the vault, grab what fits your stack, and get back to the work that actually matters.
+        <p class="hero-subtitle">
+          Welcome to <span class="notranslate">VibeVault</span>. Everything here started as a workflow I needed myself—from quick SEO checkers and Make.com scenarios to straightforward digital guides. Browse the vault, grab what fits your stack, and get back to the work that actually matters.
         </p>
         <div class="hero-actions">
-          <a href="#vault" class="btn btn-primary" data-i18n="hero.ctaPrimary">Explore the Vault</a>
-          <a href="#books" class="btn btn-glass" data-i18n="hero.ctaSecondary">Browse Digital Books</a>
+          <a href="#vault" class="btn btn-primary">Explore the Vault</a>
+          <a href="#books" class="btn btn-glass">Browse Digital Books</a>
         </div>
         <a href="#cadence" class="scroll-cue">
           <span class="scroll-mouse" aria-hidden="true"><span class="scroll-wheel"></span></span>
-          <span data-i18n="hero.scrollCue">Scroll to explore the 3D vault</span>
+          <span>Scroll to explore the 3D vault</span>
         </a>
       </div>
     </section>
@@ -135,26 +166,26 @@
         <div class="cadence-card" data-tilt data-tilt-max="4" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
           <div class="cadence-top-ribbon">
             <span class="cadence-dot" aria-hidden="true"></span>
-            <span data-i18n="cadence.ribbon">Founding Member Pre-Order · Limited to 20 Executives (14 left) · 100% refundable before launch</span>
+            <span>Founding Member Pre-Order · Limited to 20 Executives (14 left) · 100% refundable before launch</span>
           </div>
 
           <div class="cadence-grid">
             <div>
-              <span class="cadence-kicker" data-i18n="cadence.kicker">FLAGSHIP LAUNCH · CADENCE</span>
-              <h2 id="cadence-heading" class="cadence-title" data-i18n="cadence.title">
+              <span class="cadence-kicker">FLAGSHIP LAUNCH · <span class="notranslate">CADENCE</span></span>
+              <h2 id="cadence-heading" class="cadence-title">
                 Executive clarity, <em>without</em> another bloated dashboard.
               </h2>
-              <p class="cadence-lead" data-i18n="cadence.lead">
-                Cadence turns scattered priorities, meetings, and follow-ups into one calm daily operating rhythm built specifically for busy founders and executives.
+              <p class="cadence-lead">
+                <span class="notranslate">Cadence</span> turns scattered priorities, meetings, and follow-ups into one calm daily operating rhythm built specifically for busy founders and executives.
               </p>
             </div>
 
             <div class="cadence-offer">
               <div>
-                <span class="cadence-price-main" data-i18n="cadence.price">Founding Access</span>
-                <span class="cadence-price-sub" data-i18n="cadence.guarantee">100% refundable before launch</span>
+                <span class="cadence-price-main">Founding Access</span>
+                <span class="cadence-price-sub">100% refundable before launch</span>
               </div>
-              <a href="/cadence/" class="btn btn-cadence" data-i18n="cadence.cta">
+              <a href="/cadence/" class="btn btn-cadence">
                 Reserve Your Spot <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -167,18 +198,18 @@
     <section id="vault" class="section reveal-on-scroll" aria-labelledby="vault-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker" data-i18n="vault.kicker">The Vault</span>
-          <h2 id="vault-heading" class="section-title" data-i18n="vault.title">AI Tools, SEO Checkers &amp; Automations</h2>
-          <p class="section-lead" data-i18n="vault.lead">
+          <span class="section-kicker">The Vault</span>
+          <h2 id="vault-heading" class="section-title">AI Tools, SEO Checkers &amp; Automations</h2>
+          <p class="section-lead">
             Lightweight, zero-bloat tools you can open in seconds—filter by category below.
           </p>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filter Vault Tools">
-          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="vault.filterAll">All</button>
-          <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false" data-i18n="vault.filterAI">AI Tools</button>
-          <button type="button" class="filter-pill" data-filter="seo" role="tab" aria-selected="false" data-i18n="vault.filterSEO">SEO</button>
-          <button type="button" class="filter-pill" data-filter="automation" role="tab" aria-selected="false" data-i18n="vault.filterAutomation">Automations</button>
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-pill" data-filter="ai" role="tab" aria-selected="false">AI Tools</button>
+          <button type="button" class="filter-pill" data-filter="seo" role="tab" aria-selected="false">SEO</button>
+          <button type="button" class="filter-pill" data-filter="automation" role="tab" aria-selected="false">Automations</button>
         </div>
 
         <div id="vault-grid" class="vault-grid" aria-live="polite"></div>
@@ -189,9 +220,9 @@
     <section id="books" class="section reveal-on-scroll" aria-labelledby="books-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker kicker-mint" data-i18n="books.kicker">Digital Library</span>
-          <h2 id="books-heading" class="section-title" data-i18n="books.title">Featured Digital Books</h2>
-          <p class="section-lead" data-i18n="books.lead">
+          <span class="section-kicker kicker-mint">Digital Library</span>
+          <h2 id="books-heading" class="section-title">Featured Digital Books</h2>
+          <p class="section-lead">
             Actionable guides for online business, niche research, and traffic growth—instant digital delivery via Stripe.
           </p>
         </div>
@@ -205,13 +236,13 @@
       <div class="container">
         <div class="section-header-row">
           <div>
-            <span class="section-kicker kicker-mint" data-i18n="resources.kicker">Curated Catalog</span>
-            <h2 id="resources-heading" class="section-title" data-i18n="resources.title">Best Digital Deals &amp; More Books</h2>
-            <p class="section-lead" data-i18n="resources.lead">
-              Explore our full hosting deals, favorite WordPress plugins, free meal plans, self-help books, and Amazon KDP collection right inside VibeVault.
+            <span class="section-kicker kicker-mint">Curated Catalog</span>
+            <h2 id="resources-heading" class="section-title">Best Digital Deals &amp; More Books</h2>
+            <p class="section-lead">
+              Explore our full hosting deals, favorite WordPress plugins, free meal plans, self-help books, and Amazon KDP collection right inside <span class="notranslate">VibeVault</span>.
             </p>
           </div>
-          <a href="/deals/" class="btn btn-glass btn-sm" data-i18n="resources.visitAll">
+          <a href="/deals/" class="btn btn-glass btn-sm">
             Open Best Digital Deals <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -225,25 +256,25 @@
       <div class="container">
         <div class="about-card">
           <div>
-            <span class="section-kicker" data-i18n="about.kicker">About VibeVault</span>
-            <h2 id="about-heading" class="section-title" data-i18n="about.title">Built for speed, clarity, and real output.</h2>
-            <p class="about-body" data-i18n="about.body">
-              <strong>VibeVault</strong> is an independent digital workshop based in Bulgaria. Every tool, Make.com automation, and guide here was created to solve a real bottleneck—cutting repetitive SEO checks, speeding up content workflows, and keeping your stack lean without subscriptions you forget to cancel.
+            <span class="section-kicker">About <span class="notranslate">VibeVault</span></span>
+            <h2 id="about-heading" class="section-title">Built for speed, clarity, and real output.</h2>
+            <p class="about-body">
+              <strong class="notranslate">VibeVault</strong> is an independent digital workshop based in Bulgaria. Every tool, Make.com automation, and guide here was created to solve a real bottleneck—cutting repetitive SEO checks, speeding up content workflows, and keeping your stack lean without subscriptions you forget to cancel.
             </p>
           </div>
 
           <div class="about-pillars">
             <div class="pillar-item">
-              <span class="pillar-label" data-i18n="about.pillar1Label">Zero Bloat</span>
-              <p data-i18n="about.pillar1Text">Static, fast-loading tools with no tracking cookies or bloated dashboards.</p>
+              <span class="pillar-label">Zero Bloat</span>
+              <p>Static, fast-loading tools with no tracking cookies or bloated dashboards.</p>
             </div>
             <div class="pillar-item">
-              <span class="pillar-label" data-i18n="about.pillar2Label">Practical First</span>
-              <p data-i18n="about.pillar2Text">Battle-tested workflows and clear guides you can apply the same day.</p>
+              <span class="pillar-label">Practical First</span>
+              <p>Battle-tested workflows and clear guides you can apply the same day.</p>
             </div>
             <div class="pillar-item">
-              <span class="pillar-label" data-i18n="about.pillar3Label">Global &amp; Private</span>
-              <p data-i18n="about.pillar3Text">Built in the EU with GDPR privacy by default and 10+ language support.</p>
+              <span class="pillar-label">Global &amp; Private</span>
+              <p>Built in the EU with GDPR privacy by default and automatic translation.</p>
             </div>
           </div>
         </div>
@@ -254,20 +285,20 @@
     <section id="contact" class="section reveal-on-scroll" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker" data-i18n="contact.kicker">Direct Line</span>
-          <h2 id="contact-heading" class="section-title" data-i18n="contact.title">Get in Touch</h2>
-          <p class="section-lead" data-i18n="contact.lead">
+          <span class="section-kicker">Direct Line</span>
+          <h2 id="contact-heading" class="section-title">Get in Touch</h2>
+          <p class="section-lead">
             Questions about a tool, custom Make.com automation, or digital book? Reach out directly—no contact forms or third-party trackers.
           </p>
         </div>
 
         <div id="contact-pass" class="contact-pass" data-tilt data-tilt-max="6" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.14">
           <div class="contact-pass-inner">
-            <span class="card-badge badge-ai" data-i18n="contact.badge">Verified Direct Contact</span>
-            <p id="contact-email-display" class="contact-email">Loading secure address…</p>
+            <span class="card-badge badge-ai">Verified Direct Contact</span>
+            <p id="contact-email-display" class="contact-email notranslate">Loading secure address…</p>
             <div class="contact-actions">
-              <a id="contact-mailto-btn" href="#contact" class="btn btn-primary" data-i18n="contact.sendBtn">Send an Email</a>
-              <button type="button" id="contact-copy-btn" class="btn btn-glass" data-copied-label="Copied ✓" data-i18n="contact.copyBtn">Copy Address</button>
+              <a id="contact-mailto-btn" href="#contact" class="btn btn-primary">Send an Email</a>
+              <button type="button" id="contact-copy-btn" class="btn btn-glass" data-copied-label="Copied ✓">Copy Address</button>
             </div>
           </div>
         </div>
@@ -278,16 +309,16 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-name">VibeVault</span>
+        <span class="brand-name notranslate">VibeVault</span>
         <p class="footer-meta">
-          © <span id="footer-year">2026</span> vibevaultco · Bulgaria.
-          <span data-i18n="footer.noTracking">Built without tracking cookies.</span>
+          © <span id="footer-year">2026</span> <span class="notranslate">vibevaultco</span> · Bulgaria.
+          Essential cookies only (language preference).
         </p>
       </div>
       <div class="footer-links">
-        <a href="/deals/" class="footer-link-btn" data-i18n="nav.resources">Best Digital Deals</a>
-        <button type="button" class="footer-link-btn" id="open-privacy-btn" data-i18n="footer.privacy">Privacy Policy (EU/GDPR)</button>
-        <button type="button" class="footer-link-btn" id="open-consent-btn" data-i18n="footer.cookies">Cookie Preferences</button>
+        <a href="/deals/" class="footer-link-btn">Best Digital Deals</a>
+        <button type="button" class="footer-link-btn" id="open-privacy-btn">Privacy Policy (EU/GDPR)</button>
+        <button type="button" class="footer-link-btn" id="open-consent-btn">Cookie Preferences</button>
       </div>
     </div>
   </footer>
@@ -296,9 +327,20 @@
   <div id="privacy-modal-root"></div>
 
   <script defer src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
-  <script type="module" src="assets/js/i18n.js?v=5"></script>
-  <script type="module" src="assets/js/main.js?v=5"></script>
-  <script type="module" src="assets/js/hero-3d.js?v=5"></script>
-  <script type="module" src="assets/js/gdpr.js?v=5"></script>
+  <script type="module" src="/assets/js/main.js?v=12"></script>
+  <script type="module" src="/assets/js/hero-3d.js?v=12"></script>
+  <script type="module" src="/assets/js/gdpr.js?v=12"></script>
+
+  <!-- Integrated GTranslate Dropdown inside Navbar -->
+  <script>
+    window.gtranslateSettings = {
+      default_language: "en",
+      native_language_names: true,
+      detect_browser_language: true,
+      languages: ["en", "bg", "es", "de", "fr", "pt", "zh-CN", "hi", "ar", "ja"],
+      wrapper_selector: ".gtranslate_wrapper"
+    };
+  </script>
+  <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
 </body>
 </html>
