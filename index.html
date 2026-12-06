@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#09090B">
     <title>AutoSEO - AI Content Autopilot | VibeVault</title>
+    <link rel="canonical" href="https://vibevaultco.com/autoseo/">
 
     <!-- VibeVault Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +36,14 @@
         }
     </script>
     <style>
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        section[id] {
+            scroll-margin-top: 84px;
+        }
 
         body {
             background-color: #09090B;
@@ -81,72 +89,57 @@
         details > summary::-webkit-details-marker { display: none; }
         details[open] summary ~ * { animation: fadeUp 0.3s ease-in-out; }
 
-        /* ========================================================
-           BULLETPROOF GOOGLE TRANSLATE CSS OVERRIDES
-           ======================================================== */
-        #google_translate_element { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
-        body { top: 0px !important; position: static !important; min-height: 100vh; }
-        .skiptranslate iframe, .goog-te-banner-frame { display: none !important; visibility: hidden !important; height: 0 !important; }
-        #goog-gt-tt, .goog-tooltip { display: none !important; visibility: hidden !important; }
-        .goog-text-highlight { background-color: transparent !important; border: none !important; box-shadow: none !important; }
-
-        .dropdown-menu { display: none; }
-        .dropdown:hover .dropdown-menu { display: block; animation: fadeUp 0.15s ease-out forwards; }
+        /* Integrated dark-glass GTranslate pill inside the top navbar */
+        .gtranslate_wrapper {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .gtranslate_wrapper select.gt_selector {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-color: rgba(20, 20, 25, 0.9);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232DD4BF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.72rem center;
+            background-size: 12px;
+            color: #F8FAFC;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 0.44rem 2.05rem 0.44rem 0.88rem;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            max-width: 148px;
+        }
+        .gtranslate_wrapper select.gt_selector:hover,
+        .gtranslate_wrapper select.gt_selector:focus {
+            outline: none;
+            border-color: rgba(45, 212, 191, 0.65);
+            box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14);
+            background-color: rgba(28, 28, 36, 0.98);
+        }
+        .gtranslate_wrapper select.gt_selector option {
+            background-color: #141419;
+            color: #F8FAFC;
+        }
     </style>
-
-    <script type="text/javascript">
-        const defaultSiteLang = 'en';
-
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: defaultSiteLang,
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
-
-        function changeLanguage(langCode) {
-            const selectElement = document.querySelector('.goog-te-combo');
-            if (selectElement) {
-                selectElement.value = langCode;
-                selectElement.dispatchEvent(new Event('change'));
-            }
-            document.cookie = `googtrans=/${defaultSiteLang}/${langCode}; path=/`;
-            if (window.location.hostname) {
-                document.cookie = `googtrans=/${defaultSiteLang}/${langCode}; domain=.${window.location.hostname}; path=/`;
-            }
-        }
-
-        window.onload = function() {
-            setTimeout(() => {
-                const browserLang = (navigator.language || navigator.userLanguage).split('-')[0];
-                const hasTranslateCookie = document.cookie.indexOf('googtrans=') !== -1;
-                if (browserLang !== defaultSiteLang && !hasTranslateCookie) {
-                    changeLanguage(browserLang);
-                }
-            }, 1000);
-        };
-
-        setInterval(function() {
-            if (document.body.style.top !== '0px') {
-                document.body.style.top = '0px';
-            }
-        }, 50);
-    </script>
-    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </head>
 <body class="bg-obsidian text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-mint/30 selection:text-white">
-
-    <div id="google_translate_element" class="notranslate" translate="no"></div>
 
     <!-- Navigation -->
     <nav class="sticky top-0 z-[9999] bg-obsidian/85 backdrop-blur-xl border-b border-white/10 animate-on-load w-full">
         <div class="container mx-auto px-4 sm:px-6 py-4 flex justify-between items-center w-full">
-            <a href="#" class="text-2xl font-display font-bold text-white flex items-center hover:opacity-90 transition shrink-0 mr-4">
+            <a href="#" class="text-2xl font-display font-bold text-white flex items-center hover:opacity-90 transition shrink-0 mr-4 notranslate">
                 <span class="text-obsidian bg-gradient-to-br from-mint to-primary w-9 h-9 rounded-xl inline-flex items-center justify-center text-lg font-extrabold mr-2.5 shadow-lg shadow-primary/25">A</span>AutoSEO
             </a>
 
             <div class="hidden xl:flex space-x-4 lg:space-x-6 items-center flex-grow justify-center overflow-hidden">
-                <a href="https://vibevaultco.com/" class="text-mint hover:text-teal-300 transition font-semibold whitespace-nowrap">← VibeVault</a>
+                <a href="https://vibevaultco.com/" class="text-mint hover:text-teal-300 transition font-semibold whitespace-nowrap">← <span class="notranslate">VibeVault</span></a>
                 <a href="#manifesto" class="text-slate-300 hover:text-mint transition font-medium whitespace-nowrap">Why Us</a>
                 <a href="#how-it-works" class="text-slate-300 hover:text-mint transition font-medium whitespace-nowrap">How it Works</a>
                 <a href="#features" class="text-slate-300 hover:text-mint transition font-medium whitespace-nowrap">Features</a>
@@ -156,40 +149,15 @@
             </div>
 
             <div class="flex items-center space-x-2 sm:space-x-4 shrink-0">
-                <div class="relative dropdown shrink-0 z-50 notranslate" translate="no">
-                    <button class="flex items-center space-x-2 bg-surface hover:bg-surfaceAlt text-slate-100 px-3 md:px-4 py-2 rounded-full font-medium transition duration-200 border border-white/15 hover:border-mint/50">
-                        <i class="fas fa-globe text-mint"></i>
-                        <span class="hidden sm:inline-block text-sm">Language</span>
-                        <i class="fas fa-chevron-down text-xs text-mint ml-1"></i>
-                    </button>
-                    <div class="dropdown-menu absolute right-0 top-full pt-2 w-48">
-                        <div class="bg-surface rounded-2xl shadow-2xl border border-white/10 py-2 max-h-64 overflow-y-auto">
-                            <button onclick="changeLanguage('en')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇬🇧 English</button>
-                            <button onclick="changeLanguage('bg')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇧🇬 Български</button>
-                            <button onclick="changeLanguage('es')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇪🇸 Español</button>
-                            <button onclick="changeLanguage('de')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇩🇪 Deutsch</button>
-                            <button onclick="changeLanguage('fr')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇫🇷 Français</button>
-                            <button onclick="changeLanguage('it')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇮🇹 Italiano</button>
-                            <button onclick="changeLanguage('pt')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇵🇹 Português</button>
-                            <button onclick="changeLanguage('nl')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇳🇱 Nederlands</button>
-                            <button onclick="changeLanguage('pl')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇵🇱 Polski</button>
-                            <button onclick="changeLanguage('tr')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇹🇷 Türkçe</button>
-                            <button onclick="changeLanguage('ro')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇷🇴 Română</button>
-                            <button onclick="changeLanguage('el')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇬🇷 Ελληνικά</button>
-                            <button onclick="changeLanguage('ru')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇷🇺 Русский</button>
-                            <button onclick="changeLanguage('zh-CN')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇨🇳 中文 (简体)</button>
-                            <button onclick="changeLanguage('ar')" class="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-mint font-medium transition">🇦🇪 العربية</button>
-                        </div>
-                    </div>
-                </div>
+                <div class="gtranslate_wrapper" aria-label="Language switcher"></div>
                 <a href="https://tally.so/r/BEpep4" class="hidden md:block bg-primary text-white px-5 py-2 rounded-full font-semibold hover:bg-indigo-500 transition shadow-lg shadow-primary/25 shrink-0 whitespace-nowrap">Join Waitlist</a>
-                <button id="mobile-menu-btn" class="xl:hidden text-slate-100 hover:text-mint focus:outline-none p-2 shrink-0" aria-label="Toggle menu">
+                <button id="mobile-menu-btn" type="button" class="xl:hidden text-slate-100 hover:text-mint focus:outline-none p-2 shrink-0" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
                     <i class="fas fa-bars text-2xl"></i>
                 </button>
             </div>
         </div>
         <div id="mobile-menu" class="hidden xl:hidden flex flex-col space-y-4 px-6 pt-4 pb-6 border-t border-white/10 bg-obsidian">
-            <a href="https://vibevaultco.com/" class="text-mint font-semibold px-2">← VibeVault</a>
+            <a href="https://vibevaultco.com/" class="text-mint font-semibold px-2">← <span class="notranslate">VibeVault</span></a>
             <a href="#manifesto" class="text-slate-300 hover:text-mint font-medium px-2">Why Us</a>
             <a href="#how-it-works" class="text-slate-300 hover:text-mint font-medium px-2">How it Works</a>
             <a href="#features" class="text-slate-300 hover:text-mint font-medium px-2">Features</a>
@@ -207,11 +175,11 @@
         </div>
 
         <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight max-w-4xl mx-auto animate-on-load delay-100">
-            Get customers from <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-indigo-400 to-mint inline-block">Google &amp; ChatGPT</span>
+            Get customers from <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-indigo-400 to-mint inline-block notranslate">Google &amp; ChatGPT</span>
         </h1>
 
         <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto font-medium animate-on-load delay-200 leading-relaxed mb-4">
-            AutoSEO writes, optimizes, and posts SEO content proven to rank on Google and ChatGPT.
+            <span class="notranslate">AutoSEO</span> writes, optimizes, and posts SEO content proven to rank on <span class="notranslate">Google</span> and <span class="notranslate">ChatGPT</span>.
         </p>
 
         <div class="notranslate h-12 md:h-16 flex justify-center items-start w-full animate-on-load delay-200" translate="no">
@@ -298,11 +266,11 @@
     <section id="manifesto" class="bg-surface/70 py-20 border-y border-white/10">
         <div class="container mx-auto px-6 max-w-4xl text-center">
             <span class="inline-block text-xs font-bold uppercase tracking-widest text-mint mb-3">Our Story</span>
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">Why we built AutoSEO</h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">Why we built <span class="notranslate">AutoSEO</span></h2>
             <div class="text-lg md:text-xl text-slate-300 space-y-6 leading-relaxed text-left md:text-center">
-                <p>We built AutoSEO because we got tired of watching good businesses get crushed by worse ones that just rank on Google.</p>
+                <p>We built <span class="notranslate">AutoSEO</span> because we got tired of watching good businesses get crushed by worse ones that just rank on Google.</p>
                 <p>You know you need SEO. You tried blogging - wrote three posts, took forever, had no clue if you were doing it right. Or you looked at agencies charging $5k/month and thought "yeah, not happening."</p>
-                <p class="font-bold text-mint">AutoSEO does the whole thing. Writes articles, publishes them to your WordPress site, every day. You don't touch it.</p>
+                <p class="font-bold text-mint"><span class="notranslate">AutoSEO</span> does the whole thing. Writes articles, publishes them to your WordPress site, every day. You don't touch it.</p>
                 <p>You start showing up when people search. Customers find you instead of your competitors.</p>
             </div>
         </div>
@@ -311,7 +279,7 @@
     <!-- Proof / Rankings Banner -->
     <section class="bg-gradient-to-r from-primary/20 via-surface to-mint/15 border-b border-white/10 text-white py-16">
         <div class="container mx-auto px-6 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4">Content that ranks on Google &amp; ChatGPT</h2>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Content that ranks on <span class="notranslate">Google &amp; ChatGPT</span></h2>
             <p class="text-mint text-lg md:text-xl font-medium">Over 200k articles, 1.6 billion impressions &amp; 30 million clicks.</p>
         </div>
     </section>
@@ -320,7 +288,7 @@
     <section id="how-it-works" class="container mx-auto px-6 py-24">
         <div class="text-center mb-16">
             <span class="inline-block text-xs font-bold uppercase tracking-widest text-mint mb-3">3-Step Workflow</span>
-            <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">How AutoSEO Works</h2>
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">How <span class="notranslate">AutoSEO</span> Works</h2>
             <p class="text-lg text-slate-400 max-w-2xl mx-auto">They get clicks. You? Get visitors online from high-quality articles tailored for your business. No skills needed.</p>
         </div>
 
@@ -328,7 +296,7 @@
             <div class="text-center group p-8 rounded-2xl bg-surface border border-white/10 hover:border-mint/40 hover:shadow-2xl hover:shadow-black/50 transition duration-300">
                 <div class="w-16 h-16 bg-primary/20 text-mint border border-primary/40 rounded-2xl flex items-center justify-center text-2xl font-extrabold mx-auto mb-6 shadow-lg group-hover:scale-110 transition">1</div>
                 <h3 class="text-xl font-bold mb-3 text-white">Finds Best Keywords</h3>
-                <p class="text-slate-400 mb-5">AutoSEO learns which keywords will get you visible, then writes the content proven to rank.</p>
+                <p class="text-slate-400 mb-5"><span class="notranslate">AutoSEO</span> learns which keywords will get you visible, then writes the content proven to rank.</p>
                 <span class="bg-mint/10 text-mint border border-mint/25 text-xs font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap">Keyword difficulty mapped</span>
             </div>
 
@@ -366,7 +334,7 @@
                         </div>
                         <div>
                             <h4 class="text-xl font-bold text-white flex items-center"><i class="fas fa-paper-plane text-mint mr-3 text-2xl"></i> Publish with confidence</h4>
-                            <p class="text-slate-400 mt-2 ml-9">AutoSEO writes and publishes SEO articles directly to your WordPress - every day. Edit &amp; customize anything, no SEO skills needed.</p>
+                            <p class="text-slate-400 mt-2 ml-9"><span class="notranslate">AutoSEO</span> writes and publishes SEO articles directly to your WordPress - every day. Edit &amp; customize anything, no SEO skills needed.</p>
                         </div>
                     </div>
                 </div>
@@ -383,7 +351,7 @@
                             <thead>
                                 <tr class="border-b border-white/10">
                                     <th class="py-4 px-2 font-bold text-slate-400 w-2/5">Feature</th>
-                                    <th class="py-4 px-2 font-bold text-mint text-center bg-primary/20 rounded-t-xl border-x border-t border-primary/30">AutoSEO</th>
+                                    <th class="py-4 px-2 font-bold text-mint text-center bg-primary/20 rounded-t-xl border-x border-t border-primary/30 notranslate">AutoSEO</th>
                                     <th class="py-4 px-2 font-bold text-slate-400 text-center">Agency</th>
                                     <th class="py-4 px-2 font-bold text-slate-400 text-center">DIY</th>
                                 </tr>
@@ -433,9 +401,9 @@
             <div class="grid md:grid-cols-2 gap-12">
                 <div>
                     <h3 class="text-2xl font-bold mb-4 text-white">Works with your website</h3>
-                    <p class="text-slate-400 mb-6">Built exclusively for WordPress. Securely connects to publish directly to your blog.</p>
+                    <p class="text-slate-400 mb-6">Built exclusively for <span class="notranslate">WordPress</span>. Securely connects to publish directly to your blog.</p>
                     <div class="flex justify-center flex-wrap gap-6 items-center text-mint">
-                        <div class="text-3xl font-bold flex items-center"><i class="fa-brands fa-wordpress text-4xl mr-3"></i> 100% WordPress Native</div>
+                        <div class="text-3xl font-bold flex items-center"><i class="fa-brands fa-wordpress text-4xl mr-3"></i> 100% <span class="notranslate ml-2">WordPress</span>&nbsp;Native</div>
                     </div>
                 </div>
                 <div>
@@ -522,7 +490,7 @@
                         What exactly does AutoSEO do?
                         <span class="text-mint group-open:rotate-180 transition transform duration-300"><i class="fas fa-chevron-down"></i></span>
                     </summary>
-                    <div class="px-6 pb-6 text-slate-300 border-t border-white/10 pt-4">AutoSEO automates your entire content strategy. It finds low-competition keywords, writes highly optimized articles mimicking your brand voice, and publishes them directly to your WordPress website daily while you sleep.</div>
+                    <div class="px-6 pb-6 text-slate-300 border-t border-white/10 pt-4"><span class="notranslate">AutoSEO</span> automates your entire content strategy. It finds low-competition keywords, writes highly optimized articles mimicking your brand voice, and publishes them directly to your WordPress website daily while you sleep.</div>
                 </details>
 
                 <details class="bg-surface rounded-2xl border border-white/10 hover:border-mint/30 transition cursor-pointer group">
@@ -546,7 +514,7 @@
                         Does AutoSEO handle technical SEO?
                         <span class="text-mint group-open:rotate-180 transition transform duration-300"><i class="fas fa-chevron-down"></i></span>
                     </summary>
-                    <div class="px-6 pb-6 text-slate-300 border-t border-white/10 pt-4">AutoSEO focuses entirely on generating top-ranking content and on-page SEO (like H1/H2 tags and keyword density). It does not alter your site's backend code or server architecture.</div>
+                    <div class="px-6 pb-6 text-slate-300 border-t border-white/10 pt-4"><span class="notranslate">AutoSEO</span> focuses entirely on generating top-ranking content and on-page SEO (like H1/H2 tags and keyword density). It does not alter your site's backend code or server architecture.</div>
                 </details>
 
                 <details class="bg-surface rounded-2xl border border-white/10 hover:border-mint/30 transition cursor-pointer group">
@@ -562,7 +530,7 @@
                         Can I use my brand voice or custom tone?
                         <span class="text-mint group-open:rotate-180 transition transform duration-300"><i class="fas fa-chevron-down"></i></span>
                     </summary>
-                    <div class="px-6 pb-6 text-slate-300 border-t border-white/10 pt-4">Absolutely. AutoSEO automatically scans your existing website to capture your exact style, tone, and audience. Every article sounds personalized for your brand.</div>
+                    <div class="px-6 pb-6 text-slate-300 border-t border-white/10 pt-4">Absolutely. <span class="notranslate">AutoSEO</span> automatically scans your existing website to capture your exact style, tone, and audience. Every article sounds personalized for your brand.</div>
                 </details>
 
                 <details class="bg-surface rounded-2xl border border-white/10 hover:border-mint/30 transition cursor-pointer group">
@@ -586,7 +554,7 @@
                         Is there a contract or minimum commitment?
                         <span class="text-mint group-open:rotate-180 transition transform duration-300"><i class="fas fa-chevron-down"></i></span>
                     </summary>
-                    <div class="px-6 pb-6 text-slate-300 border-t border-white/10 pt-4">No. AutoSEO is a month-to-month service. You can cancel anytime directly from your dashboard, and you keep all the content we've already generated for you.</div>
+                    <div class="px-6 pb-6 text-slate-300 border-t border-white/10 pt-4">No. <span class="notranslate">AutoSEO</span> is a month-to-month service. You can cancel anytime directly from your dashboard, and you keep all the content we've already generated for you.</div>
                 </details>
 
                 <details class="bg-surface rounded-2xl border border-white/10 hover:border-mint/30 transition cursor-pointer group">
@@ -594,7 +562,7 @@
                         What makes AutoSEO different from other SEO tools?
                         <span class="text-mint group-open:rotate-180 transition transform duration-300"><i class="fas fa-chevron-down"></i></span>
                     </summary>
-                    <div class="px-6 pb-6 text-slate-300 border-t border-white/10 pt-4">Most tools (DIY) just give you data and make you do the work. AutoSEO is a true autopilot—it finds the keywords, writes the content, AND publishes it for you, replacing a $5,000/month agency for just €31/mo.</div>
+                    <div class="px-6 pb-6 text-slate-300 border-t border-white/10 pt-4">Most tools (DIY) just give you data and make you do the work. <span class="notranslate">AutoSEO</span> is a true autopilot—it finds the keywords, writes the content, AND publishes it for you, replacing a $5,000/month agency for just €31/mo.</div>
                 </details>
             </div>
         </div>
@@ -613,17 +581,17 @@
     <!-- Footer & Contact -->
     <footer class="bg-obsidian py-12 text-slate-400">
         <div class="container mx-auto px-6 text-center text-sm flex flex-col items-center">
-            <p class="mb-4 text-xl font-display font-bold text-white flex items-center">
+            <p class="mb-4 text-xl font-display font-bold text-white flex items-center notranslate">
                 <span class="text-obsidian bg-gradient-to-br from-mint to-primary w-7 h-7 rounded-lg inline-flex items-center justify-center text-sm font-extrabold mr-2">A</span>AutoSEO
             </p>
 
             <p class="mb-2 text-base">Need help setting up or have custom requirements?</p>
-            <a href="mailto:office.lltd@gmail.com" class="text-mint text-lg font-bold hover:text-teal-300 transition mb-6"><i class="fas fa-envelope mr-2"></i>office.lltd@gmail.com</a>
+            <a href="mailto:office.lltd@gmail.com" class="text-mint text-lg font-bold hover:text-teal-300 transition mb-6 notranslate"><i class="fas fa-envelope mr-2"></i>office.lltd@gmail.com</a>
 
             <div class="border-t border-white/10 w-full max-w-md pt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <p>&copy; 2026 AutoSEO SaaS. All rights reserved.</p>
+                <p>&copy; 2026 <span class="notranslate">AutoSEO</span> SaaS. All rights reserved.</p>
                 <span class="hidden sm:inline text-white/20">•</span>
-                <a href="https://vibevaultco.com/" class="text-slate-300 hover:text-mint transition font-medium">vibevaultco.com</a>
+                <a href="https://vibevaultco.com/" class="text-slate-300 hover:text-mint transition font-medium notranslate">vibevaultco.com</a>
             </div>
         </div>
     </footer>
@@ -632,9 +600,20 @@
     <script>
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
-        });
+
+        if (btn && menu) {
+            btn.addEventListener('click', () => {
+                const isHidden = menu.classList.toggle('hidden');
+                btn.setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            menu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    btn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
 
         const textsToType = [
             'all while you sleep.',
@@ -649,6 +628,7 @@
         const typingElement = document.getElementById('animated-text');
 
         function typeEffect() {
+            if (!typingElement) return;
             const currentText = textsToType[textIndex];
 
             if (isDeleting) {
@@ -659,8 +639,7 @@
                 charIndex++;
             }
 
-            let typeSpeed = 100;
-            if (isDeleting) typeSpeed = 50;
+            let typeSpeed = isDeleting ? 50 : 100;
 
             if (!isDeleting && charIndex === currentText.length) {
                 typeSpeed = 2000;
@@ -677,5 +656,7 @@
         setTimeout(typeEffect, 1000);
     </script>
 
+    <!-- Smart Browser + Location Auto-Translate (GTranslate Dropdown) -->
+    <script src="/assets/js/auto-translate.js?v=1" defer></script>
 </body>
 </html>
